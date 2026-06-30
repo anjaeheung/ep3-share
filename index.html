@@ -77,10 +77,13 @@ function render(blocks){
     else if(b.li!=null) doc.appendChild(el('div','li',b.li));
     else if(b.p!=null) doc.appendChild(el('div','p',b.p));
   });
-  const nb=el('button','nextbtn','공유 2 →');
+  const warn=el('div',null,'⚠️ 진행자(GM)의 별도 지시가 있기 전까지 넘기지 마세요.');
+  warn.style.cssText='text-align:center;font-size:12.5px;color:#ffbf7a;background:#2a2114;border:1px solid #5a4a2a;border-radius:10px;padding:9px 14px;max-width:420px;margin:28px auto 0;line-height:1.6';
+  doc.appendChild(warn);
+  const nb=el('button','nextbtn','다음으로 →');
+  nb.style.margin='12px auto 0';
   nb.addEventListener('click',()=>{ window.location.href='https://anjaeheung.github.io/ep3-share2/'; });
   doc.appendChild(nb);
-  doc.appendChild(el('div','foot','— 서로 공유를 마쳤다면, 「공유 2」로 진행하세요 —'));
   gate.style.display='none'; doc.style.display='block'; window.scrollTo(0,0);
 }
 async function submit(){
